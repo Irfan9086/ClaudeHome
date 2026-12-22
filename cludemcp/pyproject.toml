@@ -1,0 +1,20 @@
+[project]
+name = "cludemcp"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Irfan9086", email = "mahiirfan75908@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "mcp[cli]>=2.3.0",
+    "paho-mqtt>=2.2.0",
+]
+
+[project.scripts]
+cludemcp = "cludemcp:main"
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"
