@@ -57,6 +57,8 @@ WiFiClientSecure espClient;
 PubSubClient client(espClient);
 
 
+
+
 // setup wifi
 void setup_wifi() {
    // put your setup code here, to run once:
@@ -89,23 +91,6 @@ void reconnect() {
   }
 }
 
- 
-
-
-void setup() {
-  setup_wifi();
-  espClient.setInsecure();
-  client.setServer(mqtt_server, mqtt_port);
-  client.setCallback(light_cammand_);
-  sensors.begin();
-  pinMode(light_relay_pin, OUTPUT);
-  digitalWrite(light_relay_pin, HIGH);
-  pinMode(fan_relay_pin,OUTPUT);
-  pinMode(fan_relay_pin,HIGH);
-  
-  
-}
-
 void mqtt_callback(char* topic, byte* payload, unsigned int length) {
   String cmd = "";
   for (unsigned int i = 0; i < length; i++) {
@@ -129,6 +114,25 @@ void mqtt_callback(char* topic, byte* payload, unsigned int length) {
     }
   }
 }
+
+ 
+
+
+void setup() {
+  setup_wifi();
+  espClient.setInsecure();
+  client.setServer(mqtt_server, mqtt_port);
+  client.setCallback(mqtt_callback);
+  sensors.begin();
+  pinMode(light_relay_pin, OUTPUT);
+  digitalWrite(light_relay_pin, HIGH);
+  pinMode(fan_relay_pin,OUTPUT);
+  pinMode(fan_relay_pin,HIGH);
+  
+  
+}
+
+ 
 
 
 void loop() {
